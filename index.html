@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pedro & Chio 💞 6 meses juntos</title>
+  <meta name="description" content="Una página hecha con amor para celebrar medio año juntos." />
+  <style>
+    body{
+      margin:0;
+      font-family: "Poppins", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #ffe0f2 0%, #fff 50%, #f7e6ff 100%);
+      color:#443;
+      overflow-x:hidden;
+    }
+    header{
+      text-align:center;
+      padding:40px 16px 10px;
+    }
+    header h1{
+      font-size:2.4rem;
+      color:#d63384;
+      margin:10px 0;
+    }
+    header p{
+      color:#666;
+      margin:0;
+    }
+    .contador{
+      background:#fff0fa;
+      border:2px solid #ffcce8;
+      border-radius:12px;
+      display:inline-block;
+      padding:10px 20px;
+      margin-top:16px;
+      color:#b3186f;
+      font-weight:600;
+    }
+    main{
+      max-width:900px;
+      margin:40px auto;
+      padding:0 16px;
+    }
+    section{
+      background:white;
+      border-radius:20px;
+      box-shadow:0 6px 20px rgba(0,0,0,.08);
+      padding:24px;
+      margin-bottom:24px;
+    }
+    h2{ color:#c2185b; margin-top:0; }
+    p{ line-height:1.6; }
+    .timeline{
+      list-style:none; padding:0;
+    }
+    .timeline li{
+      border-left:3px solid #ffcce8;
+      margin-left:12px;
+      padding-left:12px;
+      margin-bottom:10px;
+    }
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap:12px;
+    }
+    .gallery img{
+      width:100%;
+      border-radius:12px;
+      object-fit:cover;
+      aspect-ratio:1/1;
+      transition:transform .2s ease;
+    }
+    .gallery img:hover{ transform:scale(1.03); }
+    footer{
+      text-align:center;
+      color:#999;
+      font-size:.9rem;
+      margin:30px 0;
+    }
+    .corazon{
+      position:fixed;
+      font-size:18px;
+      animation: float 5s linear infinite;
+      opacity:.7;
+    }
+    @keyframes float{
+      0%{ transform: translateY(0); }
+      100%{ transform: translateY(-100vh); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💖 Pedro & Chio 💖</h1>
+    <p>Celebrando 6 meses de amor • 18 de octubre de 2025</p>
+    <div class="contador" id="contador"></div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Mi carta para ti</h2>
+      <p>
+        Rociiiiiiiiiiii 😉❤️, han pasado seis meses desde que empezamos esta historia tan bonita.
+        Seis meses de risas, complicidad, abrazos y miradas que lo dicen todo.
+        Si bien estos ultimos meses no la hemos pasado bonito es algo maravilloso todo lo que haces por 
+        mi y eso lo aprecio mi Roci, espero que todos los planes que hagamos se cumplan. 
+        Gracias por ser mi lugar seguro, por hacerme sentir amado cada día,
+        y por compartir conmigo tantos momentos lindos.  
+      </p>
+      <p>
+        No hay palabras suficientes para describir lo feliz que soy a tu lado.
+        Que vengan muchos meses más, muchos años más, y muchos sueños cumplidos
+        contigo. Te amo con todo mi corazón 💕
+      </p>
+    </section>
+
+    <section>
+      <h2>Mis deseos</h2>
+      <ul class="timeline">
+        <li><strong>Muchos viajes:</strong> Espero que tengamos muchos viajes y conozcamos muchos destinos.</li>
+        <li><strong>Comer rico:</strong> Preparar y tambien salir a comer cosas nuevas.</li>
+        <li><strong>Hacer dinero:</strong> Terminar de pagar las deudas y pensar en nuestras cosas a futuro.</li>
+        <li><strong>Amarnos</strong> Noches de películas, conversaciones infinitas.</li>
+        <li><strong>Este detalle, para decirte una vez más: te amo. 💗</strong></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Nuestra galería 📸</h2>
+      <div class="gallery">
+        <img src="319b6103-6e16-499a-b2ad-b4c545ced2be.jpg" alt="Pedro y Chio 1">
+        <img src="74ff8951-1dfd-4ccc-b52f-6bf313bfd37b.jpg" alt="Pedro y Chio 2">
+        <img src="15c2f024-15d2-47c0-9fa2-745d7a3522ae.jpg" alt="Pedro y Chio 3">
+        <img src="6df2ac97-9635-496f-8d4b-9fcf1f18598d.jpg" alt="Pedro y Chio 4">
+        <img src="ed0b452c-6b06-4ab4-af6f-dc060ca241c3.jpg" alt="Pedro y Chio 5">
+      </div>
+    </section>
+  </main>
+
+  <footer>Hecho con 💗 por Pedro para Chio</footer>
+
+  <script>
+    // Fecha de inicio
+    const inicio = new Date('2025-04-18');
+    const hoy = new Date('2025-10-18');
+    const diff = Math.floor((hoy - inicio) / (1000*60*60*24));
+    document.getElementById('contador').textContent = diff + " días juntos 💞";
+
+    // corazones flotantes
+    const corazones = ["💗","💖","💘","💕","💞"];
+    setInterval(()=>{
+      const corazon = document.createElement("div");
+      corazon.className = "corazon";
+      corazon.textContent = corazones[Math.floor(Math.random()*corazones.length)];
+      corazon.style.left = Math.random()*100+"vw";
+      corazon.style.top = "100vh";
+      corazon.style.animationDuration = (4+Math.random()*3)+"s";
+      document.body.appendChild(corazon);
+      setTimeout(()=>corazon.remove(),7000);
+    },500);
+  </script>
+</body>
+</html>
